@@ -41,3 +41,37 @@
 
 > java中明确了所有对象放在堆中，所以gc的压力相对于golang是比较大的，golang分配内存的时候是不确定的，编译器会做逃逸分析，能分配在
 栈中的会分配在栈中，所以单纯的通过堆大小对比 golang 和 java 的gc也不是很准确的，java也可以做逃逸分析，但是好像一般人都不是很知道。
+
+# 类
+
+### 创建类的语法
+
+```
+class DataOnly {
+  int i;
+  double d;
+  boolean b;
+}
+
+DataOnly data = new DataOnly();
+data.i = 47;
+data.d = 1.1;
+data.b = false;
+
+```
+
+### 成员数据默认值
+
+1. 基本成员默认值。 基本数据类型，如果未显示初始化，java负责初始化
+
+```
+boolean        fasle
+char           '\u0000'(null)
+byte           (byte)0
+short          (short)0
+int            0
+long           0L
+float          0.0f
+double         0.0d
+```
+2. 局部变量，java并不负责初始化，如果未显示初始化，java会编译器报错
