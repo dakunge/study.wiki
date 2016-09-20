@@ -102,3 +102,8 @@ double         0.0d
 2. 在构造函数中调用构造函数时候可用this
 
 > 2中，this调用构造函数语句只能放在第一句。因此只能使用this调用一个构造函数
+
+### 垃圾回收
+
+1. finalize()， 每次执行垃圾回收之前会先执行finalize 函数。
+2. finalize(), 是用来回收 非 new 函数分配的内存的。比如调用 c++ malloc 时候，需要在finalize里面调用 delete 执行垃圾回收
