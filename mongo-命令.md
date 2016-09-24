@@ -7,3 +7,8 @@ db.recordings.aggregate([{ "$group": {"_id": { "uid": "$uid", "url": "$url" }, "
 ```
 db.versions.update({},{$set:{project:"mobile"}}, false, true)
 ```
+
+3. 修改表字段类型
+```
+db.pbplayrecords.find({"meta.id":{$type:18}}).forEach(function(obj) {obj.meta.id = new NumberInt(obj.meta.id);db.pbplayrecords.save(obj);});
+```
